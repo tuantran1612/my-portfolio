@@ -1,0 +1,105 @@
+@layer {
+  nav {
+    padding: 1rem 2rem 1rem 1.5rem;
+    .logo-full {
+      @apply relative z-50;
+    }
+    .menu {
+      @apply hidden fixed z-10 gap-6 col-center;
+      width: 100%;
+      top: 0.5rem;
+      right: 0rem;
+      left: 0rem;
+      width: calc(100% - 2rem);
+      margin: 0 auto;
+      border-radius: 5px;
+      background: #fafafa;
+      padding: 4rem;
+      li {
+        a {
+          transition: all 0.3s ease 0s;
+          h3.text-base {
+            @apply text-3xl font-extrabold;
+          }
+          &:hover {
+            transition: all 0.2s ease 0s;
+            color: var(--color-theme);
+          }
+        }
+      }
+    }
+    .menu-overlay {
+      background-color: rgba(0, 0, 0, 0.75);
+      transform: scale3d(none, none, none);
+      transform-origin: 50% 0;
+      min-height: 100vh;
+      pointer-events: none;
+      position: absolute;
+      inset: 0%;
+      opacity: 0;
+      will-change: opacity;
+      transition: all 0.4s ease 0s;
+      &.menu-open-smooth {
+        opacity: 1;
+        transition: all 0.3s ease 0s;
+        pointer-events: all;
+      }
+    }
+    .toggle-menu {
+      @apply flex-center relative flex-col z-50;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(30, 30, 30, 0.5) !important;
+      border-radius: 5px;
+      transition: all 0.4s ease 0s;
+      .line {
+        display: inline-block;
+        background: rgba(30, 30, 30, 0.75);
+        width: 14px;
+        height: 2px;
+        border-radius: 2px;
+        transform-origin: center;
+        will-change: transform;
+        transition: all 0.4s ease 0s;
+        &:first-of-type {
+          transform: translateY(-2px);
+        }
+        &:last-of-type {
+          transform: translateY(2px);
+        }
+      }
+      &.toggle {
+        .line {
+          transition: all 0.3s ease 0s;
+          &:first-of-type {
+            transform: translateY(0.5px) rotate(45deg) scale(1.05);
+          }
+          &:last-of-type {
+            transform: translateY(-1px) rotate(-45deg) scale(1.05);
+          }
+        }
+      }
+    }
+  }
+}
+@media (min-width: 768px) {
+  @layer {
+    nav {
+      .menu {
+        @apply relative flex items-center justify-end gap-5 p-0 top-0 w-auto mx-0;
+        background: transparent;
+        flex-direction: row;
+        li {
+          a {
+            h3.text-base {
+              @apply text-base font-medium;
+            }
+          }
+        }
+      }
+      .toggle-menu {
+        display: none !important;
+      }
+    }
+  }
+}

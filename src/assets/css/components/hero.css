@@ -1,0 +1,12 @@
+@layer {
+  .hero__layout {
+    @apply p-8;
+  }
+  .hero__txt {
+    @apply text-2xl leading-normal flex-col gap-3 flex;
+    h1:first-of-type {
+      overflow: hidden;
+      position: relative;
+    }
+  }
+}
